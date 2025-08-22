@@ -1,0 +1,58 @@
+package com.crm.generic.databaseutility;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import com.mysql.jdbc.Driver;
+
+public class DataBaseUtility {
+	
+	Connection con;
+	
+	public void getDBConnection(String url, String username, String password) throws SQLException {
+		try {
+		Driver driver = new Driver();
+		DriverManager.registerDriver(driver);
+		
+		con = DriverManager.getConnection(url, username, password);
+		}catch (Exception e) {	
+		}
+	}
+	
+	public void getDBConnection() throws SQLException {
+		try {
+		Driver driver = new Driver();
+		DriverManager.registerDriver(driver);
+		
+		con = DriverManager.getConnection("jdbc:mysql://localhost:3306/projects", "root", "Nts@1234");
+		}catch (Exception e) {	
+		}
+	}
+	
+	public void closeConnection() throws SQLException {
+		con.close();
+	}
+	
+	public ResultSet executeSelectQuery(String query) throws SQLException {
+		ResultSet result = null;
+		try {
+		Statement stat = con.createStatement();
+		result = stat.executeQuery(query);
+		}catch (Exception e) {
+		}
+		return result;  //table
+	}
+	
+	public int executeNonSelectQuery(String query) {
+		int result = 0;
+		try {
+			Statement stat = con.createStatement();
+			result = stat.executeUpdate(query);
+		}catch (Exception e) {
+		}
+		return result;   //-1/+1/0
+	}
+}
